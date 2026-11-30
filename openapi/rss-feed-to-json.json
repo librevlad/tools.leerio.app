@@ -1,0 +1,175 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "RSS Feed to JSON",
+    "version": "1.0.0",
+    "description": "Read any RSS, Atom or RDF feed as clean JSON (ISO dates, plain-text summaries, enclosures), and discover the feeds a website announces.",
+    "contact": {
+      "name": "librevlad",
+      "url": "https://tools.leerio.app"
+    },
+    "x-rapidapi-listing": "https://rapidapi.com/librevlad/api/rss-feed-to-json"
+  },
+  "servers": [
+    {
+      "url": "https://rss-feed-to-json.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/feed": {
+      "get": {
+        "operationId": "readFeed",
+        "summary": "Feed to JSON",
+        "description": "Reads an RSS 0.9x/1.0/2.0, Atom or RDF feed and returns the feed's title, link, description, language and image, and up to 100 items with title, link, id, published and updated dates in ISO 8601 (UTC), author, plain-text summary (up to 1000 characters) and full content when the feed has it, categories and enclosures (podcast audio, images). If the URL is a web page that links a feed, that feed is read.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "Feed URL, or a page that links a feed",
+            "schema": {
+              "type": "string",
+              "example": "https://hnrss.org/frontpage"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Items to return, 1-100 (default 50)",
+            "schema": {
+              "type": "integer",
+              "example": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feed as JSON",
+            "content": {
+              "application/json": {
+                "example": {
+                  "url": "https://hnrss.org/frontpage",
+                  "format": "rss20",
+                  "feed": {
+                    "title": "Hacker News: Front Page",
+                    "link": "https://news.ycombinator.com/",
+                    "description": "Hacker News RSS",
+                    "language": "en-us",
+                    "updated": "2026-11-29T02:30:00Z",
+                    "image": null
+                  },
+                  "count": 1,
+                  "items": [
+                    {
+                      "title": "Example story",
+                      "link": "https://example.com/story",
+                      "id": "https://news.ycombinator.com/item?id=1",
+                      "published": "2026-11-29T02:24:23Z",
+                      "updated": null,
+                      "author": "someone",
+                      "summary": "Article URL: https://example.com/story Comments URL: https://news.ycombinator.com/item?id=1 Points: 120",
+                      "content": null,
+                      "categories": [],
+                      "enclosures": []
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not a public http(s) URL"
+          },
+          "403": {
+            "description": "robots.txt disallows the feed, or the address is private"
+          },
+          "415": {
+            "description": "The URL is not a feed or a web page"
+          },
+          "422": {
+            "description": "The URL is not a feed and the page links none"
+          },
+          "502": {
+            "description": "The site is down or answered with an error"
+          },
+          "504": {
+            "description": "Timeout (15 s)"
+          }
+        }
+      }
+    },
+    "/v1/feeds/discover": {
+      "get": {
+        "operationId": "discoverFeeds",
+        "summary": "Find the feeds of a website",
+        "description": "Reads a page and lists the RSS, Atom and JSON feeds it announces in its <link rel=\"alternate\"> tags, with type and title.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "Public http(s) page URL, usually the home page",
+            "schema": {
+              "type": "string",
+              "example": "https://www.theverge.com/"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feeds found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "url": "https://www.theverge.com/",
+                  "finalUrl": "https://www.theverge.com/",
+                  "count": 1,
+                  "feeds": [
+                    {
+                      "url": "https://www.theverge.com/rss/index.xml",
+                      "type": "application/rss+xml",
+                      "title": "The Verge"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "robots.txt disallows the page, or the address is private"
+          },
+          "502": {
+            "description": "The site is down or answered with an error"
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "RapidAPI listing (plans, playground, code samples)",
+    "url": "https://rapidapi.com/librevlad/api/rss-feed-to-json"
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "description": "Your RapidAPI key"
+      },
+      "RapidAPIHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "description": "Always rss-feed-to-json.p.rapidapi.com"
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidAPIKey": [],
+      "RapidAPIHost": []
+    }
+  ]
+}
