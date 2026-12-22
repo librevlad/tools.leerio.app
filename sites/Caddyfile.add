@@ -1,0 +1,14 @@
+
+# Сайты холдинга (Влад 22.12.2026, t_d5e66d83)
+askdesk.aidford.com {
+	root * /var/www/holding/askdesk
+	file_server
+	header X-Content-Type-Options "nosniff"
+	header Referrer-Policy "strict-origin-when-cross-origin"
+}
+tools.aidford.com {
+	root * /var/www/holding/tools
+	file_server
+	header X-Content-Type-Options "nosniff"
+	header Referrer-Policy "strict-origin-when-cross-origin"
+}

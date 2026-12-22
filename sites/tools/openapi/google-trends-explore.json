@@ -1,0 +1,136 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Google Trends Explore",
+    "version": "1.0.0",
+    "description": "Google Trends data for 1 to 5 compared search terms in one call: interest over time, interest by region and related queries, as on trends.google.com.",
+    "contact": {
+      "name": "librevlad",
+      "url": "https://tools.aidford.com"
+    },
+    "x-rapidapi-listing": "https://rapidapi.com/librevlad/api/google-trends-explore"
+  },
+  "servers": [
+    {
+      "url": "https://google-trends-explore.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/trends": {
+      "get": {
+        "operationId": "trendsExplore",
+        "summary": "Interest over time, by region and related queries",
+        "description": "Compares 1-5 search terms the way trends.google.com/trends/explore does and returns three blocks: interestOverTime (0-100 per date and term), interestByRegion (0-100 per country or region and term) and relatedQueries (top and rising queries per term). Takes about 7-15 seconds because Google Trends answers several requests per call.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search term; up to 5 terms separated by commas (for example: coffee,tea)",
+            "schema": {
+              "type": "string",
+              "example": "coffee,tea"
+            }
+          },
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "description": "Country or region code (US, GB, US-CA); empty means worldwide",
+            "schema": {
+              "type": "string",
+              "example": "US"
+            }
+          },
+          {
+            "name": "time",
+            "in": "query",
+            "required": false,
+            "description": "Time range: now 1-H, now 7-d, today 1-m, today 3-m, today 12-m (default), today 5-y or all",
+            "schema": {
+              "type": "string",
+              "example": "today 12-m"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trends data",
+            "content": {
+              "application/json": {
+                "example": {
+                  "terms": [
+                    "coffee"
+                  ],
+                  "geo": "",
+                  "timeRange": "today 12-m",
+                  "interestOverTime": [
+                    {
+                      "type": "interestOverTime",
+                      "term": "coffee",
+                      "date": "2025-11-23T00:00:00+00:00",
+                      "value": 72,
+                      "isPartial": false
+                    }
+                  ],
+                  "interestByRegion": [
+                    {
+                      "type": "interestByRegion",
+                      "term": "coffee",
+                      "geoCode": "US",
+                      "geoName": "United States",
+                      "value": 87
+                    }
+                  ],
+                  "relatedQueries": [
+                    {
+                      "type": "relatedQueries",
+                      "term": "coffee",
+                      "kind": "top",
+                      "query": "coffee shop",
+                      "value": 100,
+                      "link": "https://trends.google.com/trends/explore?q=coffee+shop"
+                    }
+                  ],
+                  "fetchedAt": "2026-11-29T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No terms, more than 5 terms, or a bad time range"
+          },
+          "503": {
+            "description": "Google Trends is limiting requests right now; retry later"
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "RapidAPI listing (plans, playground, code samples)",
+    "url": "https://rapidapi.com/librevlad/api/google-trends-explore"
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "description": "Your RapidAPI key"
+      },
+      "RapidAPIHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "description": "Always google-trends-explore.p.rapidapi.com"
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidAPIKey": [],
+      "RapidAPIHost": []
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Website Crawler to Markdown",
+    "version": "1.0.0",
+    "description": "Crawl a documentation section, help center or blog into clean Markdown pages for RAG and LLMs: up to 20 pages per call, staying inside the start URL's section, duplicates removed, robots.txt respected.",
+    "contact": {
+      "name": "librevlad",
+      "url": "https://tools.aidford.com"
+    },
+    "x-rapidapi-listing": "https://rapidapi.com/librevlad/api/website-crawler-to-markdown"
+  },
+  "servers": [
+    {
+      "url": "https://website-crawler-to-markdown.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/crawl": {
+      "get": {
+        "operationId": "crawlSection",
+        "summary": "Crawl a site section into Markdown pages",
+        "description": "Starts at the URL and follows links inside its section (same site, with or without www, and the same path prefix: https://site.com/docs/ stays under /docs/). Returns each page's main content as Markdown with title, word count and link depth. The same page under two addresses (index.html, http/https, www) and pages with identical text are returned once. Pages that robots.txt disallows, broken links and non-HTML files are listed in skipped. A call returns up to 20 pages and takes about 5-30 seconds.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "Start URL, for example a docs section",
+            "schema": {
+              "type": "string",
+              "example": "https://docs.python.org/3/tutorial/"
+            }
+          },
+          {
+            "name": "maxPages",
+            "in": "query",
+            "required": false,
+            "description": "Pages to return, 1-20 (default 10)",
+            "schema": {
+              "type": "integer",
+              "example": 10
+            }
+          },
+          {
+            "name": "maxDepth",
+            "in": "query",
+            "required": false,
+            "description": "How many clicks away from the start URL to follow links, 0-3 (default 2)",
+            "schema": {
+              "type": "integer",
+              "example": 2
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pages as Markdown",
+            "content": {
+              "application/json": {
+                "example": {
+                  "startUrl": "https://docs.python.org/3/tutorial/",
+                  "count": 1,
+                  "stoppedBy": "maxPages",
+                  "pages": [
+                    {
+                      "url": "https://docs.python.org/3/tutorial/venv.html",
+                      "title": "12. Virtual Environments and Packages",
+                      "markdown": "# 12. Virtual Environments and Packages\n\n## 12.1. Introduction\n\nPython applications will often use packages ...",
+                      "wordCount": 1034,
+                      "depth": 1
+                    }
+                  ],
+                  "skipped": [
+                    {
+                      "url": "https://docs.python.org/3/tutorial/private",
+                      "error": "robots_disallow"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not a public http(s) URL"
+          },
+          "403": {
+            "description": "robots.txt disallows the start page, or the address is private"
+          },
+          "422": {
+            "description": "No readable pages in this section"
+          },
+          "502": {
+            "description": "The start page could not be read"
+          },
+          "504": {
+            "description": "The start page took longer than 15 seconds"
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "RapidAPI listing (plans, playground, code samples)",
+    "url": "https://rapidapi.com/librevlad/api/website-crawler-to-markdown"
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "description": "Your RapidAPI key"
+      },
+      "RapidAPIHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "description": "Always website-crawler-to-markdown.p.rapidapi.com"
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidAPIKey": [],
+      "RapidAPIHost": []
+    }
+  ]
+}

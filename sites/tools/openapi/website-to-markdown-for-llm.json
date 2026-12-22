@@ -1,0 +1,126 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Website to Markdown for LLM",
+    "version": "1.0.0",
+    "description": "Turn any public web page into clean Markdown and plain text for LLMs, RAG and AI agents. Menus, footers, ads and cookie banners are removed; headings, lists, tables and code blocks are kept. robots.txt is respected and only public addresses are read.",
+    "contact": {
+      "name": "librevlad",
+      "url": "https://tools.aidford.com"
+    },
+    "x-rapidapi-listing": "https://rapidapi.com/librevlad/api/website-to-markdown-for-llm"
+  },
+  "servers": [
+    {
+      "url": "https://website-to-markdown-for-llm.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/markdown": {
+      "get": {
+        "operationId": "pageToMarkdown",
+        "summary": "Web page to clean Markdown",
+        "description": "Reads one public web page and returns its main content as Markdown and plain text, with the title and the final URL after redirects. Errors (robots.txt disallow, private address, not HTML, no text, site down) come back as 4xx/5xx with an error code.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "Public http(s) page URL",
+            "schema": {
+              "type": "string",
+              "example": "https://example.com/"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The page as Markdown and text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "finalUrl": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "fetchedAt": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "url": "https://example.com/",
+                  "finalUrl": "https://example.com/",
+                  "title": "Example Domain",
+                  "markdown": "# Example Domain\n\nThis domain is for use in illustrative examples in documents.",
+                  "text": "Example Domain\nThis domain is for use in illustrative examples in documents.",
+                  "fetchedAt": "2026-11-29T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad URL or scheme"
+          },
+          "403": {
+            "description": "robots.txt disallows the page, or the address is private"
+          },
+          "413": {
+            "description": "Page larger than 3 MB"
+          },
+          "415": {
+            "description": "Not an HTML page"
+          },
+          "422": {
+            "description": "No extractable text on the page"
+          },
+          "502": {
+            "description": "The site is down or answered with an error"
+          },
+          "504": {
+            "description": "Timeout (15 s)"
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "RapidAPI listing (plans, playground, code samples)",
+    "url": "https://rapidapi.com/librevlad/api/website-to-markdown-for-llm"
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "description": "Your RapidAPI key"
+      },
+      "RapidAPIHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "description": "Always website-to-markdown-for-llm.p.rapidapi.com"
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidAPIKey": [],
+      "RapidAPIHost": []
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "App Store Search, Apps and Reviews",
+    "version": "1.0.0",
+    "description": "Apple App Store data from Apple's official public endpoints: keyword search with ranking positions, full app records by ID or link, and customer reviews, for any country store.",
+    "contact": {
+      "name": "librevlad",
+      "url": "https://tools.aidford.com"
+    },
+    "x-rapidapi-listing": "https://rapidapi.com/librevlad/api/app-store-search-apps-and-reviews"
+  },
+  "servers": [
+    {
+      "url": "https://app-store-search-apps-and-reviews.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/appstore/search": {
+      "get": {
+        "operationId": "searchApps",
+        "summary": "Keyword search with positions",
+        "description": "Apps that the App Store search returns for a keyword in one country store, in ranking order. Each app has position, appId, bundleId, name, developer, price, rating, ratingCount, version, genres, release dates and more. Useful for ASO keyword tracking and competitor research.",
+        "parameters": [
+          {
+            "name": "term",
+            "in": "query",
+            "required": true,
+            "description": "Search keyword",
+            "schema": {
+              "type": "string",
+              "example": "notes"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter store country code (default us)",
+            "schema": {
+              "type": "string",
+              "example": "us"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "How many results, 1-200 (default 50)",
+            "schema": {
+              "type": "integer",
+              "example": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked apps",
+            "content": {
+              "application/json": {
+                "example": {
+                  "term": "notes",
+                  "country": "us",
+                  "count": 1,
+                  "results": [
+                    {
+                      "position": 1,
+                      "searchTerm": "notes",
+                      "appId": 1110145109,
+                      "bundleId": "com.apple.mobilenotes",
+                      "name": "Notes",
+                      "developer": "Apple",
+                      "price": 0.0,
+                      "currency": "USD",
+                      "rating": 4.6,
+                      "ratingCount": 120000,
+                      "version": "4.11",
+                      "primaryGenre": "Productivity",
+                      "country": "us"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No search term"
+          },
+          "503": {
+            "description": "Apple is limiting requests right now; retry later"
+          }
+        }
+      }
+    },
+    "/v1/appstore/apps": {
+      "get": {
+        "operationId": "appDetails",
+        "summary": "App details by ID or link",
+        "description": "Full App Store records for up to 50 apps in one call: name, developer, seller, price, rating and rating count (all versions and current version), version and release notes, size, minimum iOS, languages, content rating, description, screenshots and icon. IDs that the store does not have come back in notFound.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "App IDs or App Store links, comma-separated, up to 50",
+            "schema": {
+              "type": "string",
+              "example": "1110145109,284882215"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter store country code (default us)",
+            "schema": {
+              "type": "string",
+              "example": "us"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "App records",
+            "content": {
+              "application/json": {
+                "example": {
+                  "country": "us",
+                  "count": 1,
+                  "apps": [
+                    {
+                      "appId": 284882215,
+                      "bundleId": "com.facebook.Facebook",
+                      "name": "Facebook",
+                      "developer": "Meta Platforms, Inc.",
+                      "price": 0.0,
+                      "rating": 4.4,
+                      "ratingCount": 20000000,
+                      "version": "500.0",
+                      "fileSizeBytes": 300000000,
+                      "country": "us"
+                    }
+                  ],
+                  "notFound": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not an app ID or link, or more than 50"
+          },
+          "404": {
+            "description": "None of the apps exist in this country store"
+          },
+          "503": {
+            "description": "Apple is limiting requests right now; retry later"
+          }
+        }
+      }
+    },
+    "/v1/appstore/reviews": {
+      "get": {
+        "operationId": "appReviews",
+        "summary": "Customer reviews of an app",
+        "description": "One page of up to 50 customer reviews of an app in one country store: title, text, rating, app version, author, date and votes. Apple serves up to 10 pages (500 reviews) per country and sort order; lastPage tells how many there are.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "App ID or App Store link",
+            "schema": {
+              "type": "string",
+              "example": "284882215"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter store country code (default us)",
+            "schema": {
+              "type": "string",
+              "example": "us"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page 1-10 (default 1)",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "mostrecent (default) or mosthelpful",
+            "schema": {
+              "type": "string",
+              "example": "mostrecent"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reviews page",
+            "content": {
+              "application/json": {
+                "example": {
+                  "appId": 284882215,
+                  "country": "us",
+                  "page": 1,
+                  "sort": "mostrecent",
+                  "lastPage": 10,
+                  "count": 1,
+                  "reviews": [
+                    {
+                      "appId": 284882215,
+                      "reviewId": "12345678901",
+                      "title": "Great app",
+                      "text": "Works well.",
+                      "rating": 5,
+                      "version": "500.0",
+                      "author": "someone",
+                      "date": "2026-11-28T10:00:00-07:00",
+                      "voteSum": 0,
+                      "voteCount": 0,
+                      "country": "us"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not one app ID or link"
+          },
+          "503": {
+            "description": "Apple is limiting requests right now; retry later"
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "RapidAPI listing (plans, playground, code samples)",
+    "url": "https://rapidapi.com/librevlad/api/app-store-search-apps-and-reviews"
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "description": "Your RapidAPI key"
+      },
+      "RapidAPIHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "description": "Always app-store-search-apps-and-reviews.p.rapidapi.com"
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidAPIKey": [],
+      "RapidAPIHost": []
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Link Preview and URL Metadata",
+    "version": "1.0.0",
+    "description": "Everything needed for a rich link preview from one URL: title, description, preview image, icon, site name, author, publish dates, language, canonical URL and the page's RSS/Atom feeds, from Open Graph, Twitter cards, meta tags and JSON-LD.",
+    "contact": {
+      "name": "librevlad",
+      "url": "https://tools.aidford.com"
+    },
+    "x-rapidapi-listing": "https://rapidapi.com/librevlad/api/link-preview-and-url-metadata3"
+  },
+  "servers": [
+    {
+      "url": "https://link-preview-and-url-metadata3.p.rapidapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/preview": {
+      "get": {
+        "operationId": "linkPreview",
+        "summary": "Link preview and page metadata",
+        "description": "Reads one public page and returns its preview data. Open Graph values win over Twitter cards, which win over plain meta tags and the <title>; author and dates also come from JSON-LD. Relative image and icon URLs are made absolute; when a page declares no icon, /favicon.ico of the site is returned. robots.txt is respected and only public addresses are read.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "Public http(s) page URL",
+            "schema": {
+              "type": "string",
+              "example": "https://github.com/"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview data",
+            "content": {
+              "application/json": {
+                "example": {
+                  "url": "https://www.python.org/",
+                  "finalUrl": "https://www.python.org/",
+                  "canonicalUrl": null,
+                  "title": "Welcome to Python.org",
+                  "description": "The official home of the Python Programming Language",
+                  "image": "https://www.python.org/static/opengraph-icon-200x200.png",
+                  "imageAlt": null,
+                  "siteName": "Python.org",
+                  "type": "website",
+                  "icon": "https://www.python.org/static/apple-touch-icon-precomposed.png",
+                  "author": null,
+                  "publishedTime": null,
+                  "modifiedTime": null,
+                  "language": "en",
+                  "keywords": [
+                    "Python",
+                    "programming language"
+                  ],
+                  "themeColor": "#3776ab",
+                  "twitterCard": null,
+                  "feeds": [
+                    {
+                      "url": "https://www.python.org/blogs/feed/",
+                      "type": "application/rss+xml",
+                      "title": "Python Insider"
+                    }
+                  ],
+                  "fetchedAt": "2026-11-29T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Not a public http(s) URL"
+          },
+          "403": {
+            "description": "robots.txt disallows the page, or the address is private"
+          },
+          "415": {
+            "description": "Not an HTML page"
+          },
+          "502": {
+            "description": "The site is down or answered with an error"
+          },
+          "504": {
+            "description": "Timeout (15 s)"
+          }
+        }
+      }
+    }
+  },
+  "externalDocs": {
+    "description": "RapidAPI listing (plans, playground, code samples)",
+    "url": "https://rapidapi.com/librevlad/api/link-preview-and-url-metadata3"
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidAPIKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key",
+        "description": "Your RapidAPI key"
+      },
+      "RapidAPIHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host",
+        "description": "Always link-preview-and-url-metadata3.p.rapidapi.com"
+      }
+    }
+  },
+  "security": [
+    {
+      "RapidAPIKey": [],
+      "RapidAPIHost": []
+    }
+  ]
+}
