@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /holding/
+Disallow: /price/r/
+Sitemap: https://tools.aidford.com/sitemap.xml
+Sitemap: https://tools.aidford.com/studio/sitemap.xml
+Sitemap: https://tools.aidford.com/price/sitemap.xml
+Sitemap: https://tools.aidford.com/early/sitemap.xml
